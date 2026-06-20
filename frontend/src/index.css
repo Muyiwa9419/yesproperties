@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-plaster text-charcoal font-sans antialiased;
+  }
+  ::selection { @apply bg-clay-200 text-charcoal; }
+  :focus-visible { @apply outline-none ring-2 ring-clay-500 ring-offset-2 ring-offset-plaster; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-taupe rounded-full; }
+}
+
+@layer utilities {
+  .font-500 { font-weight: 500; }
+  .font-600 { font-weight: 600; }
+  .font-700 { font-weight: 700; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@layer components {
+  /* ── Spec strip: the signature element ──────────────────────────────── */
+  .spec-strip {
+    @apply flex items-center gap-3 font-mono text-[11px] tracking-wide text-charcoal/70
+           border-t border-charcoal/10 pt-2.5 mt-3;
+  }
+  .spec-strip span { @apply flex items-center gap-1; }
+  .spec-strip .divider { @apply text-taupe; }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-150
+           focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+  .btn-sm { @apply btn px-3.5 py-1.5 text-sm rounded; }
+  .btn-md { @apply btn px-5 py-2.5 text-sm rounded; }
+  .btn-lg { @apply btn px-7 py-3.5 text-base rounded; }
+
+  .btn-primary  { @apply bg-charcoal text-plaster hover:bg-charcoal-soft focus-visible:ring-charcoal; }
+  .btn-clay     { @apply bg-clay-500 text-white hover:bg-clay-600 focus-visible:ring-clay-500; }
+  .btn-outline  { @apply border border-charcoal/20 text-charcoal hover:border-charcoal hover:bg-charcoal/5 focus-visible:ring-charcoal; }
+  .btn-ghost    { @apply text-charcoal/70 hover:text-charcoal hover:bg-charcoal/5; }
+  .btn-sage     { @apply bg-sage-500 text-white hover:bg-sage-600 focus-visible:ring-sage-500; }
+
+  /* ── Inputs ──────────────────────────────────────────────────────────── */
+  .input {
+    @apply w-full px-3.5 py-2.5 text-sm bg-white border border-taupe rounded
+           placeholder:text-charcoal/40 transition-colors
+           focus:outline-none focus:ring-2 focus:ring-clay-400 focus:border-transparent
+           disabled:bg-plaster-dark disabled:cursor-not-allowed;
+  }
+  .label { @apply block text-xs font-medium uppercase tracking-wide text-charcoal/60 mb-1.5; }
+
+  /* ── Cards ───────────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white border border-taupe/60 shadow-card;
+  }
+  .card-hover { @apply card hover:shadow-card-hover transition-shadow duration-200; }
+
+  .eyebrow {
+    @apply text-xs font-mono uppercase tracking-widest2 text-clay-500;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wide;
+  }
+  .badge-sage   { @apply badge bg-sage-50 text-sage-600 border border-sage-200; }
+  .badge-clay   { @apply badge bg-clay-50 text-clay-600 border border-clay-200; }
+  .badge-charcoal { @apply badge bg-charcoal/5 text-charcoal/70 border border-charcoal/15; }
+
+  .table-th { @apply px-4 py-3 text-left text-xs font-mono uppercase tracking-wide text-charcoal/50; }
+  .table-td { @apply px-4 py-3 text-sm text-charcoal/80; }
+  .table-row { @apply border-t border-taupe/50 hover:bg-plaster-dark/60 transition-colors; }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-charcoal/60
+           hover:bg-charcoal/5 hover:text-charcoal transition-colors rounded;
+  }
+  .sidebar-link-active { @apply sidebar-link bg-charcoal text-plaster hover:bg-charcoal hover:text-plaster; }
+
+  .skeleton { @apply bg-taupe/40 animate-pulse; }
+}
